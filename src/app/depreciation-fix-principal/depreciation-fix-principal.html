@@ -1,0 +1,56 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+<a href="/dashboard-page"><i class="bi bi-box-arrow-in-left"></i> Dashboard Page</a>
+
+<h1>
+  <div style="text-align: center;">{{ title }}</div><br>
+</h1>
+
+<div class="form-container" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200" data-aos-easing="ease-in-out">
+  <label for="price">Price ($):</label>
+  <input id="price" type="number" #priceInput placeholder="Enter price" min="0" />
+  <label for="duration">Duration (months):</label>
+  <select id="duration" #durationInput>
+    <option *ngFor="let m of months" [value]="m">{{ m }}</option>
+  </select>
+  <label for="interest">Interest (%):</label>
+  <input id="interest" type="number" #interestInput placeholder="Enter interest" min="0" />
+  <button (click)="generateLoan(priceInput.value, durationInput.value, interestInput.value)">
+    Show
+  </button>
+</div>
+
+<div data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200" data-aos-easing="ease-in-out">
+  <table [className]="table">
+    <thead>
+      <tr>
+        <th [className]="th">No</th>
+        <th [className]="th">Principal</th>
+        <th [className]="th">Interest</th>
+        <th [className]="th">Total</th>
+        <th [className]="th">Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of lsLoan" [className]="tr">
+        <td [className]="td">{{ item.id }}</td>
+        <td [className]="td">{{ item.prin.toFixed(2) }}</td>
+        <td [className]="td">{{ item.inter.toFixed(2) }}</td>
+        <td [className]="td">{{ (item.prin + item.inter).toFixed(2) }}</td>
+        <td [className]="td">{{ item.date }}</td>
+      </tr>
+    </tbody>
+    <tfoot>
+      <tr [className]="tr">
+        <td [className]="td" colspan="3"><b>Total Interest</b></td>
+        <td [className]="td"><b>{{ total }}</b></td>
+        <td [className]="td"><b>Other</b></td>
+      </tr>
+      <tr [className]="tr">
+        <td [className]="td" colspan="3"><b>Grand Total</b></td>
+        <td [className]="td">{{ grand_total }}</td>
+        <td [className]="td">Other</td>
+      </tr>
+    </tfoot>
+  </table>
+</div>
